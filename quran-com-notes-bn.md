@@ -33,3 +33,6 @@
 
 ## যাচাই (২২ ডিসেম্বর ২০২৬)
 সব endpoint HTTP 200: `chapters`, `verses/by_chapter|by_juz|by_page|by_hizb|by_ruku|by_manzil|by_key`, `verses/random`, `search`, `resources/recitations|translations|tafsirs`, `recitations/{id}/by_{chapter,juz,page,hizb,ruku,manzil}`, `tafsirs/{id}/by_ayah`, `chapters/{id}/info`, `juzs|hizbs|rukus|manzils`। JS `node --check` পাস, স্থানীয় সার্ভারে পেজ 200।
+
+## লেআউট হালনাগাদ (2026-12-22)
+Quran.com-এর মতো কার্যকরী বিন্যাস অনুসরণ করে নিজস্ব কোডে পুনর্সাজানো হয়েছে: সরু হেডার, বাম নেভিগেশন (সূরা/পারা/পৃষ্ঠা/হিজব/রুকু/মানযিল/খোঁজ/বুকমার্ক), মাঝে পাঠক কলাম, ডান সেটিংস প্যানেল, নিচে স্থির অডিও বার; মোবাইলে প্যানেল দুটি স্লাইড-ইন। হুবহু ক্লোন নয় — লোগো, সম্পদ, কোড বা কপিরাইট লেখা নেওয়া হয়নি।
