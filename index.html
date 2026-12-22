@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>কুরআন — বাংলা অর্থ, শব্দে শব্দে, তাফসীর ও তিলাওয়াত</title>
+<meta name="description" content="পবিত্র কুরআন পড়ুন আরবি উসমানী পাঠ, বাংলা অনুবাদ, শব্দে শব্দে অর্থ, তাফসীর ও অডিও তিলাওয়াতসহ।">
+<link rel="preconnect" href="https://api.quran.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3e8;--surface:#fffdf6;--ink:#17352b;--muted:#6b7a6e;--emerald:#0b5d46;--gold:#c19a3d;--line:#e5dcc4;--chip:#eef5ef;--arabic-size:34px}
+body.dark{--bg:#0c1713;--surface:#12211b;--ink:#e9f2ec;--muted:#9db3a6;--emerald:#2fae87;--gold:#d9b45c;--line:#24443a;--chip:#183028}
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#073d2e,#0b5d46 55%,#0e7a5c);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+header h1{margin:0;font-size:26px}header .sub{opacity:.85;font-size:13px}.spacer{flex:1}
+.hbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;cursor:pointer;font-family:inherit}
+.layout{display:grid;grid-template-columns:320px 1fr;max-width:1400px;margin:0 auto;min-height:calc(100vh - 70px)}
+aside{border-right:1px solid var(--line);background:var(--surface);padding:14px;position:sticky;top:66px;height:calc(100vh - 66px);overflow:auto}
+#search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px}
+.surah{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:11px 6px;cursor:pointer;color:var(--ink);font-family:inherit}
+.surah:hover,.surah.active{background:var(--chip);border-radius:10px}
+.num{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1.5px solid var(--gold);transform:rotate(45deg);border-radius:8px;font-size:13px;font-weight:700;color:var(--emerald)}
+.num span{transform:rotate(-45deg)}
+.surah .nm{font-weight:600}.surah .meta{font-size:12px;color:var(--muted)}.surah .ar{margin-left:auto;font-family:'Amiri Quran',serif;font-size:22px;color:var(--emerald)}
+main{padding:22px;min-width:0}
+.hero{background:linear-gradient(135deg,#073d2e,#0b5d46);color:#fff;border-radius:20px;padding:28px;text-align:center;border:2px solid var(--gold);margin-bottom:18px}
+.hero .ar{font-family:'Amiri Quran',serif;font-size:44px;line-height:1.9}.hero h2{margin:6px 0}.hero p{opacity:.88;margin:4px 0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:16px}
+.controls select,.controls input{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-family:inherit}
+.btn{background:var(--emerald);color:#fff;border:none;border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit;font-weight:600}
+.btn.ghost{background:var(--chip);color:var(--emerald)}body.dark .btn.ghost{color:var(--gold)}
+.ayah{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.ayah-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.key{background:var(--chip);color:var(--emerald);font-weight:700;border-radius:999px;padding:3px 12px;font-size:13px}body.dark .key{color:var(--gold)}
+.iconbtn{background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--ink);font-family:inherit;font-size:13px}
+.iconbtn.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.arabic{font-family:'Amiri Quran',serif;font-size:var(--arabic-size);line-height:2.1;text-align:right;direction:rtl}
+.translation{font-size:17px;line-height:1.8;margin-top:8px}
+.wbw{display:none;flex-wrap:wrap;gap:8px;direction:rtl;margin-top:12px}
+body.show-wbw .wbw{display:flex}body.show-wbw .arabic.plain{display:none}
+.word{background:var(--chip);border-radius:10px;padding:6px 10px;text-align:center;cursor:pointer}
+.word .w{font-family:'Amiri Quran',serif;font-size:26px}.word .t{font-size:12px;color:var(--muted);direction:ltr}
+.status{text-align:center;padding:30px;color:var(--muted)}
+footer{padding:24px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+dialog{border:none;border-radius:18px;max-width:760px;width:92vw;max-height:85vh;background:var(--surface);color:var(--ink);padding:24px}
+dialog::backdrop{background:rgba(0,0,0,.55)}dialog .body{line-height:1.9;overflow:auto;max-height:65vh}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;max-height:46vh;border-right:none;border-bottom:1px solid var(--line)}main{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>কুরআন</h1><div class="sub">বাংলা অর্থ · শব্দে শব্দে · তাফসীর · তিলাওয়াত</div></div>
+  <div class="spacer"></div>
+  <button class="hbtn" id="continueBtn" hidden>পড়া চালিয়ে যান</button>
+  <button class="hbtn" id="themeBtn">🌙 রাতের মোড</button>
+</header>
+<div class="layout">
+  <aside>
+    <input id="search" type="search" placeholder="সূরা খুঁজুন (নাম বা নম্বর)…">
+    <div id="surahList"><p class="status">সূরার তালিকা আসছে…</p></div>
+  </aside>
+  <main>
+    <section class="hero">
+      <div class="ar" id="heroAr"></div>
+      <h2 id="heroTitle">সূরা বেছে নিন</h2>
+      <p id="heroMeta"></p>
+    </section>
+    <div class="controls">
+      <label>অনুবাদ <select id="translationSel">
+        <option value="161">তাইসীরুল কুরআন</option>
+        <option value="163">শাইখ মুজিবুর রহমান</option>
+        <option value="162">রাওয়াইউল বায়ান</option>
+        <option value="213">ড. আবু বকর মুহাম্মাদ যাকারিয়া</option>
+      </select></label>
+      <label>তাফসীর <select id="tafsirSel">
+        <option value="164">তাফসীর ইবনে কাসীর (বাংলা)</option>
+        <option value="165">তাফসীর আহসানুল বায়ান</option>
+        <option value="166">তাফসীর আবু বকর যাকারিয়া</option>
+        <option value="381">তাফসীর ফাতহুল মাজীদ</option>
+      </select></label>
+      <button class="btn ghost" id="wbwBtn">শব্দে শব্দে অর্থ</button>
+      <button class="btn ghost" id="fontMinus">আরবি ছোট −</button>
+      <button class="btn ghost" id="fontPlus">আরবি বড় +</button>
+      <button class="btn" id="surahAudioBtn">▶ পুরো সূরার তিলাওয়াত</button>
+      <label>আয়াতে যান <input id="jumpAyah" type="number" min="1" style="width:80px"></label>
+      <button class="btn ghost" id="jumpBtn">যান</button>
+    </div>
+    <audio id="player" controls style="width:100%;display:none;margin-bottom:14px"></audio>
+    <div id="reader"><p class="status">বাম থেকে একটি সূরা বেছে নিন।</p></div>
+    <div class="navrow">
+      <button class="btn ghost" id="prevBtn">← আগের সূরা</button>
+      <button class="btn ghost" id="nextBtn">পরের সূরা →</button>
+    </div>
+    <footer>
+      আরবি পাঠ, অনুবাদ, শব্দে শব্দে অর্থ, তাফসীর ও অডিও: <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a> (Quran Foundation) API থেকে সরাসরি নেওয়া হয় — এই ওয়েবসাইটে কুরআনের পাঠ হাতে লেখা হয়নি।<br>
+      শব্দের ব্যাকরণ ও মূল বিশ্লেষণের জন্য দেখুন <a href="https://corpus.quran.com" target="_blank" rel="noopener">Quranic Arabic Corpus</a>।
+    </footer>
+  </main>
+</div>
+<dialog id="tafsirDlg">
+  <h3 id="tafsirTitle"></h3>
+  <div class="body" id="tafsirBody">আসছে…</div>
+  <p><button class="btn" onclick="document.getElementById('tafsirDlg').close()">বন্ধ করুন</button></p>
+</dialog>
+<script>
+const API='https://api.quran.com/api/v4';
+const $=s=>document.querySelector(s);
+let chapters=[],current=null,verses=[],audioByKey={};
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v===null||v===undefined?d:v}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+if(store.get('theme')==='dark')document.body.classList.add('dark');
+let fontSize=store.get('fontSize',34);document.documentElement.style.setProperty('--arabic-size',fontSize+'px');
+$('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');store.set('theme',document.body.classList.contains('dark')?'dark':'light')};
+function applyFont(){document.documentElement.style.setProperty('--arabic-size',fontSize+'px');store.set('fontSize',fontSize)}
+$('#fontPlus').onclick=()=>{fontSize=Math.min(56,fontSize+2);applyFont()};
+$('#fontMinus').onclick=()=>{fontSize=Math.max(22,fontSize-2);applyFont()};
+$('#wbwBtn').onclick=e=>{document.body.classList.toggle('show-wbw');e.target.classList.toggle('on')};
+async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function loadChapters(){
+  try{
+    const d=await getJSON(API+'/chapters?language=bn');chapters=d.chapters;renderList('');
+    const last=store.get('lastRead',null);
+    if(last){const b=$('#continueBtn');b.hidden=false;b.textContent='পড়া চালিয়ে যান: '+last.key;b.onclick=()=>openSurah(last.surah,last.ayah)}
+    const m=location.hash.match(/#(\d+)(?::(\d+))?/);
+    openSurah(m?+m[1]:(last?last.surah:1),m&&m[2]?+m[2]:(last?last.ayah:1));
+  }catch(e){$('#surahList').innerHTML='<p class="status">তালিকা আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p>'}
+}
+function renderList(q){
+  q=q.trim().toLowerCase();
+  $('#surahList').innerHTML=chapters.filter(c=>!q||String(c.id)===q||c.name_simple.toLowerCase().includes(q)||c.translated_name.name.includes(q)||c.name_arabic.includes(q))
+  .map(c=>`<button class="surah ${current===c.id?'active':''}" onclick="openSurah(${c.id})">
+    <span class="num"><span>${c.id}</span></span>
+    <span><span class="nm">${c.name_simple}</span><br><span class="meta">${c.translated_name.name} · ${c.verses_count} আয়াত · ${c.revelation_place==='makkah'?'মাক্কী':'মাদানী'}</span></span>
+    <span class="ar">${c.name_arabic}</span></button>`).join('')||'<p class="status">কিছু পাওয়া যায়নি।</p>';
+}
+$('#search').oninput=e=>renderList(e.target.value);
+async function openSurah(n,ayah){
+  ayah=ayah||1;current=n;renderList($('#search').value);
+  const c=chapters.find(x=>x.id===n);
+  $('#heroAr').textContent=c?c.name_arabic:'';$('#heroTitle').textContent=c?('সূরা '+c.name_simple+' — '+c.translated_name.name):'';
+  $('#heroMeta').textContent=c?(c.verses_count+' আয়াত · '+(c.revelation_place==='makkah'?'মাক্কী':'মাদানী')+' সূরা'):'';
+  $('#reader').innerHTML='<p class="status">আয়াত আসছে…</p>';window.scrollTo({top:0,behavior:'smooth'});
+  try{
+    const tr=$('#translationSel').value;verses=[];let page=1,pages=1;
+    while(page<=pages){
+      const d=await getJSON(API+'/verses/by_chapter/'+n+'?language=bn&words=true&word_fields=text_uthmani&translations='+tr+'&fields=text_uthmani&per_page=50&page='+page);
+      verses.push.apply(verses,d.verses);pages=d.pagination.total_pages;page++;
+    }
+    try{const a=await getJSON(API+'/recitations/7/by_chapter/'+n+'?per_page=300');
+      audioByKey={};a.audio_files.forEach(f=>audioByKey[f.verse_key]='https://verses.quran.com/'+f.url);
+    }catch(e){audioByKey={}}
+    renderVerses();
+    const el=document.getElementById('ayah-'+ayah);if(el&&ayah>1)el.scrollIntoView({behavior:'smooth'});
+    store.set('lastRead',{surah:n,ayah:ayah,key:n+':'+ayah});
+    history.replaceState(null,'','#'+n+':'+ayah);
+  }catch(e){$('#reader').innerHTML='<p class="status">আয়াত আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। কুরআনের পাঠ API ছাড়া দেখানো হয় না, যাতে কোনো ভুল না থাকে।</p>'}
+}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function renderVerses(){
+  const marks=store.get('bookmarks',[]);
+  $('#reader').innerHTML=verses.map(v=>{
+    const tr=v.translations&&v.translations[0]?v.translations[0].text.replace(/<[^>]+>/g,''):'';
+    const words=(v.words||[]).filter(w=>w.char_type_name==='word').map(w=>
+      `<span class="word" title="${esc(w.transliteration.text||'')}" ${w.audio_url?`onclick="playWord('${w.audio_url}')"`:''}><span class="w">${esc(w.text_uthmani||w.text)}</span><br><span class="t">${esc(w.translation.text||'')}</span></span>`).join('');
+    return `<article class="ayah" id="ayah-${v.verse_number}">
+      <div class="ayah-head"><span class="key">${v.verse_key}</span>
+      <button class="iconbtn" onclick="playAyah('${v.verse_key}')">▶ তিলাওয়াত</button>
+      <button class="iconbtn" onclick="showTafsir('${v.verse_key}')">তাফসীর</button>
+      <button class="iconbtn ${marks.includes(v.verse_key)?'on':''}" onclick="toggleMark('${v.verse_key}',this)">🔖 বুকমার্ক</button>
+      <button class="iconbtn" onclick="copyAyah('${v.verse_key}')">কপি</button>
+      <button class="iconbtn" onclick="shareAyah('${v.verse_key}')">শেয়ার</button>
+      <a class="iconbtn" style="text-decoration:none" target="_blank" rel="noopener" href="https://corpus.quran.com/wordbyword.jsp?chapter=${current}&verse=${v.verse_number}">ব্যাকরণ ↗</a></div>
+      <div class="arabic plain">${esc(v.text_uthmani.trim())}</div>
+      <div class="wbw">${words}</div>
+      <p class="translation">${esc(tr)}</p>
+    </article>`}).join('');
+}
+function play(src){const p=$('#player');p.style.display='block';p.src=src;p.play()}
+function playAyah(key){if(audioByKey[key])play(audioByKey[key]);else alert('এই আয়াতের অডিও পাওয়া যায়নি।')}
+function playWord(u){play('https://audio.qurancdn.com/'+u)}
+$('#surahAudioBtn').onclick=async()=>{try{const d=await getJSON(API+'/chapter_recitations/7/'+current);play(d.audio_file.audio_url)}catch(e){alert('অডিও আনা যায়নি।')}};
+async function showTafsir(key){
+  const dlg=$('#tafsirDlg');$('#tafsirTitle').textContent='তাফসীর — আয়াত '+key;$('#tafsirBody').textContent='আসছে…';dlg.showModal();
+  try{const d=await getJSON(API+'/tafsirs/'+$('#tafsirSel').value+'/by_ayah/'+key);
+    $('#tafsirBody').innerHTML=d.tafsir.text||'এই আয়াতের তাফসীর পাওয়া যায়নি।';
+  }catch(e){$('#tafsirBody').textContent='তাফসীর আনা যায়নি।'}
+}
+function toggleMark(key,btn){let m=store.get('bookmarks',[]);m=m.includes(key)?m.filter(x=>x!==key):m.concat(key);store.set('bookmarks',m);btn.classList.toggle('on')}
+function ayahText(key){const v=verses.find(x=>x.verse_key===key);const tr=v.translations[0].text.replace(/<[^>]+>/g,'');
+  return v.text_uthmani.trim()+'\n'+tr+'\n— সূরা '+current+', আয়াত '+key}
+async function copyAyah(key){await navigator.clipboard.writeText(ayahText(key));alert('কপি হয়েছে।')}
+async function shareAyah(key){const t=ayahText(key);if(navigator.share)await navigator.share({text:t,url:location.href.split('#')[0]+'#'+key});else copyAyah(key)}
+$('#translationSel').onchange=()=>openSurah(current);
+$('#prevBtn').onclick=()=>{if(current>1)openSurah(current-1)};
+$('#nextBtn').onclick=()=>{if(current<114)openSurah(current+1)};
+$('#jumpBtn').onclick=()=>{const n=+$('#jumpAyah').value;const el=document.getElementById('ayah-'+n);
+  if(el){el.scrollIntoView({behavior:'smooth'});store.set('lastRead',{surah:current,ayah:n,key:current+':'+n})}else alert('এই নম্বরের আয়াত এই সূরায় নেই।')};
+loadChapters();
+</script>
+</body>
+</html>
